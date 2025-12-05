@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Exchange Rate Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <aside id="sidebar">
+            <h2>💰 Rate Lookup</h2>
+            <p class="description">Find the exchange rate for any sales date.</p>
+
+            <div class="input-group">
+                <label for="sales-date">Sale Date</label>
+                <input type="date" id="sales-date" value="2025-01-01" min="2025-01-01" max="2025-12-31">
+            </div>
+
+            <div class="input-group">
+                <label for="target-currency">Target Currency</label>
+                <select id="target-currency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="EUR" selected>EUR - Euro</option>
+                    </select>
+            </div>
+
+            <button id="lookup-btn">Check Rate</button>
+
+            <div id="result-box" class="rate-result">
+                <p>Date: <span id="result-date">N/A</span></p>
+                <p>1 USD to <span id="result-currency">EUR</span>:</p>
+                <div class="rate-display" id="rate-value">--</div>
+            </div>
+        </aside>
+
+        <main id="main-content">
+            <header class="page-header">
+                <h1>Historical & Daily Exchange Rates (Base: USD)</h1>
+                <div class="status-indicator">
+                    Last Updated: <span id="last-updated">Loading...</span>
+                </div>
+            </header>
+
+            <section id="summary-cards">
+                </section>
+
+            <section id="calendar-view">
+                <h2>🗓️ Rate History Starting Jan 1, 2025</h2>
+                <div class="table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Tracking Day</th>
+                                <th>Date (2025)</th>
+                                <th>EUR Rate</th>
+                                <th>GBP Rate</th>
+                                <th>JPY Rate</th>
+                                <th>...</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1</td>
+                                <td>2025-01-01</td>
+                                <td>1.1000</td>
+                                <td>1.2500</td>
+                                <td>145.00</td>
+                                <td>...</td>
+                            </tr>
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
